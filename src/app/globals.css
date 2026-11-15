@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Identidade visual — Cecília Dantas
+   Estética: elegante, sofisticada, minimalista e acolhedora.
+   Para mudar a aparência do site inteiro, ajuste os valores abaixo.
+   ========================================================================== */
+
+@theme {
+  /* Paleta principal */
+  --color-sand: #ede7dc; /* Areia */
+  --color-ivory: #f9f7f2; /* Off-white (fundo padrão das páginas) */
+  --color-sage: #66745f; /* Verde sálvia */
+  --color-forest: #303b32; /* Verde profundo (texto e seções escuras) */
+
+  /* Tons de apoio, derivados da paleta */
+  --color-sand-deep: #ddd4c4; /* bordas e divisórias */
+  --color-sage-deep: #566350; /* hover do sálvia e textos pequenos */
+  --color-sage-mist: #e3e7dd; /* fundo suave esverdeado */
+  --color-ink-soft: #4f5b52; /* texto secundário */
+
+  /* Formas */
+  --radius-card: 1.25rem;
+
+  /* Sombras suaves */
+  --shadow-soft: 0 1px 2px rgb(48 59 50 / 0.04),
+    0 12px 32px -12px rgb(48 59 50 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(48 59 50 / 0.05),
+    0 20px 44px -16px rgb(48 59 50 / 0.22);
+}
+
+/* Fontes carregadas em layout.tsx (next/font) */
+@theme inline {
+  --font-sans: var(--font-body-loaded), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-display-loaded), "Cormorant Garamond", Georgia,
+    "Times New Roman", serif;
+}
+
+/* ---------- Estilos base: títulos e textos ---------- */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-ivory font-sans text-base leading-relaxed text-forest antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-medium text-balance;
+  }
+
+  h1 {
+    @apply text-5xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl;
+  }
+
+  h2 {
+    @apply text-4xl leading-[1.1] tracking-tight sm:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl leading-snug sm:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl leading-snug;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  ::selection {
+    @apply bg-sage text-ivory;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sage;
+  }
+}
+
+/* ---------- Estilos de texto reutilizáveis ---------- */
+/* Cor não é definida aqui de propósito: cada componente escolhe conforme o fundo. */
+
+/* Rótulo pequeno acima de títulos */
+@utility eyebrow {
+  @apply font-sans text-xs font-medium uppercase tracking-[0.24em];
+}
+
+/* Parágrafo de abertura / destaque */
+@utility lead {
+  @apply text-lg leading-relaxed text-pretty sm:text-xl;
+}
+
+/* Frase de destaque em serifa itálica (ex.: a frase da marca) */
+@utility quote-display {
+  @apply font-display text-3xl italic leading-snug text-balance sm:text-4xl;
+}
+
+/* Link discreto, sublinhado suave */
+@utility link-soft {
+  @apply underline decoration-sage/40 underline-offset-4 transition-colors hover:decoration-sage;
+}
