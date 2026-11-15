@@ -18,20 +18,20 @@ import type { ProfileFieldData } from "@/components/sections/ProfileField";
 export const photos = {
   // Imagem principal da apresentação (horizontal): fachada ou ambiente da clínica.
   hero: {
-    src: "",
-    alt: "Ambiente da Semear Clínica Integrada",
+    src: "/images/semear/fachada.jpg",
+    alt: "Fachada da Semear Clínica Integrada, com o logotipo na parede",
     label: "Foto da clínica (horizontal)",
   },
   // Imagem pequena sobreposta à principal (vertical): um detalhe do espaço.
   detail: {
-    src: "",
-    alt: "Detalhe do espaço da Semear Clínica Integrada",
+    src: "/images/semear/brinquedoteca.jpg",
+    alt: "Sala de atendimento infantil da Semear, com tapete de espuma, brinquedos e poltronas",
     label: "Detalhe do espaço (vertical)",
   },
   // Imagem ao lado do propósito (vertical): ambiente acolhedor.
   purpose: {
-    src: "",
-    alt: "Espaço de acolhimento da Semear Clínica Integrada",
+    src: "/images/semear/sala.jpg",
+    alt: "Sala de atendimento da Semear, com cortina clara, poltrona e cadeira infantil",
     label: "Ambiente acolhedor (vertical)",
   },
   // Foto da equipe (horizontal).
@@ -101,7 +101,8 @@ export const teamFields: ProfileFieldData[] = [
   {
     label: "Nossa equipe",
     hint: "Apresente os profissionais da clínica, com nome e área de atuação.",
-    value: "",
+    value:
+      "Nossa equipe reúne profissionais de psicologia, fonoaudiologia, nutrição, psicopedagogia, grupos terapêuticos e outras áreas.",
   },
 ];
 
@@ -110,12 +111,12 @@ export const practicalFields: ProfileFieldData[] = [
   {
     label: "Endereço",
     hint: "Informe onde fica a clínica.",
-    value: "",
+    value: "Rua Santo Antônio, 136, Centro. Cajazeiras, Paraíba.",
   },
   {
     label: "Horários de funcionamento",
     hint: "Informe os dias e horários de atendimento.",
-    value: "",
+    value: "Das 08h às 11h30 e das 13h às 19h, com horário marcado.",
   },
   {
     label: "Como agendar o primeiro atendimento",

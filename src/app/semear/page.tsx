@@ -13,7 +13,7 @@ import {
   services,
   teamFields,
 } from "@/data/semear";
-import { showFields } from "@/lib/placeholders";
+import { hidePlaceholders, showFields } from "@/lib/placeholders";
 
 export const metadata: Metadata = {
   title: "Semear Clínica Integrada",
@@ -175,13 +175,21 @@ export default function SemearPage() {
         </ul>
 
         {showFields(teamFields) ? (
-          <div className="mt-14 grid items-center gap-10 md:grid-cols-2 md:gap-16">
-            <PhotoFrame
-              shape="landscape"
-              src={photos.team.src}
-              alt={photos.team.alt}
-              label={photos.team.label}
-            />
+          <div
+            className={
+              photos.team.src || !hidePlaceholders
+                ? "mt-14 grid items-center gap-10 md:grid-cols-2 md:gap-16"
+                : "mx-auto mt-14 max-w-2xl"
+            }
+          >
+            {photos.team.src || !hidePlaceholders ? (
+              <PhotoFrame
+                shape="landscape"
+                src={photos.team.src}
+                alt={photos.team.alt}
+                label={photos.team.label}
+              />
+            ) : null}
             <div className="space-y-4">
               {teamFields.map((field) => (
                 <ProfileField key={field.label} tone="dark" {...field} />
