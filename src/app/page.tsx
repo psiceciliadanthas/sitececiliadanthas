@@ -3,10 +3,13 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardText, CardTitle } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { photo } from "@/data/home";
 import { pillars } from "@/data/pillars";
 import { siteConfig } from "@/data/site";
+import { hidePlaceholders } from "@/lib/placeholders";
 
 // Destaques da página inicial. Edite aqui os textos e destinos.
 const highlights = [
@@ -34,6 +37,9 @@ const highlights = [
 ];
 
 export default function HomePage() {
+  // Sem foto e com o modo de publicação ligado, a apresentação fica só com texto.
+  const hasPhoto = Boolean(photo.src) || !hidePlaceholders;
+
   return (
     <main>
       {/* Apresentação */}
@@ -48,7 +54,13 @@ export default function HomePage() {
           className="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-sand"
         />
 
-        <div className="relative">
+        <div
+          className={
+            hasPhoto
+              ? "relative grid w-full items-center gap-14 md:grid-cols-[1.15fr_0.85fr] md:gap-12 lg:gap-20"
+              : "relative"
+          }
+        >
           <div className="max-w-3xl">
             <Eyebrow>Psicologia · Desenvolvimento infantil</Eyebrow>
             <h1 className="mt-6">{siteConfig.name}</h1>
@@ -74,6 +86,24 @@ export default function HomePage() {
               </ButtonLink>
             </div>
           </div>
+
+          {hasPhoto ? (
+            <div className="relative mx-auto w-full max-w-xs sm:max-w-sm md:max-w-none">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] rounded-b-card bg-sage-mist sm:translate-x-4 sm:translate-y-4"
+              />
+              <PhotoFrame
+                shape="arch"
+                src={photo.src}
+                alt={photo.alt}
+                label={photo.label}
+                priority
+                sizes="(min-width: 768px) 40vw, 80vw"
+                className="relative"
+              />
+            </div>
+          ) : null}
         </div>
       </Section>
 
