@@ -2,11 +2,11 @@
 // os botões da página de Contato aparecem automaticamente.
 export const contact = {
   // WhatsApp: somente números, com país e DDD. Exemplo: "5585999999999"
-  whatsapp: "",
+  whatsapp: "5583993693878",
   // Mensagem que já vem escrita ao abrir o WhatsApp
   whatsappMessage: "Olá! Vim pelo site e gostaria de mais informações.",
   // E-mail profissional. Exemplo: "contato@seudominio.com.br"
-  email: "",
+  email: "ceciliadanthaspsi@gmail.com",
 };
 
 export function whatsappUrl(): string | null {

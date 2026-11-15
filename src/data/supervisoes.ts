@@ -13,7 +13,7 @@ import { siteConfig } from "@/data/site";
 // ===========================================================================
 
 export const photo = {
-  src: "",
+  src: "/images/supervisoes/retrato.jpg",
   alt: `Retrato profissional de ${siteConfig.name}`,
   label: "Retrato profissional (vertical)",
 };

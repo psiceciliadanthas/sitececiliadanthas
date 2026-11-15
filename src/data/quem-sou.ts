@@ -16,20 +16,20 @@ import { siteConfig } from "@/data/site";
 export const photos = {
   // Retrato principal (formato vertical, em arco). Sugestão: fundo neutro.
   hero: {
-    src: "",
+    src: "/images/quem-sou/retrato.jpg",
     alt: `Retrato profissional de ${siteConfig.name}`,
     label: "Retrato profissional (vertical)",
   },
   // Foto de atuação profissional (formato horizontal).
   atuacao: {
-    src: "",
-    alt: `${siteConfig.name} em atuação profissional`,
+    src: "/images/quem-sou/atuacao.jpg",
+    alt: `${siteConfig.name} sorrindo, sentada no chão com brinquedos e o livro O monstro das cores`,
     label: "Foto em atuação profissional (horizontal)",
   },
   // Foto ligada aos projetos: clínica, estúdio ou trabalho (formato horizontal).
   empreendedora: {
-    src: "",
-    alt: `${siteConfig.name} em seus projetos`,
+    src: "/images/quem-sou/projetos.jpg",
+    alt: `${siteConfig.name} sentada em uma cadeira, sorrindo`,
     label: "Foto nos projetos ou na clínica (horizontal)",
   },
 };
