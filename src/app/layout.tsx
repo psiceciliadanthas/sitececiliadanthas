@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: `Psicologia, desenvolvimento infantil, educação profissional e recursos terapêuticos com ${siteConfig.name}.`,
+  // Verificação do Google Search Console (não remova, ou o Google perde o acesso).
+  verification: {
+    google: "iW5KNjpx4rHvrN2YkEcGRYiuDMM8qwozvSdHZI93Psw",
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
